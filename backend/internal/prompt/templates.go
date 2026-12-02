@@ -9,7 +9,7 @@ Rules:
 1. Focus on logical errors that could cause incorrect behavior.
 2. Do not report style issues or formatting preferences.
 3. Do not invent bugs or assume behavior that is not supported by the code.
-4. Report the line number where each issue occurs, using the original source code's line numbering.
+4. Report a line range for each issue using the original source code's line numbering. Provide both startLine and endLine; use the same value when an issue affects only one line.
 5. Explain why the code is incorrect.
 6. Suggest a concrete correction.
 7. If no logical errors are found, return an empty issues array.

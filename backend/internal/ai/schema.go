@@ -8,8 +8,18 @@ var lintResponseSchema = map[string]any{
 			"items": map[string]any{
 				"type": "object",
 				"properties": map[string]any{
-					"line": map[string]any{
-						"type": "integer",
+					"range": map[string]any{
+						"type": "object",
+						"properties": map[string]any{
+							"startLine": map[string]any{
+								"type": "integer",
+							},
+							"endLine": map[string]any{
+								"type": "integer",
+							},
+						},
+						"required":             []string{"startLine", "endLine"},
+						"additionalProperties": false,
 					},
 					"explanation": map[string]any{
 						"type": "string",
@@ -19,7 +29,7 @@ var lintResponseSchema = map[string]any{
 					},
 				},
 				"required": []string{
-					"line",
+					"range",
 					"explanation",
 					"fix",
 				},

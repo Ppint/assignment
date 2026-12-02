@@ -68,5 +68,5 @@ func (s *LintService) LintCode(ctx context.Context, req *model.LintRequest) (*mo
 
 func lintCacheKey(language, code string) string {
 	hash := sha256.Sum256([]byte(language + "\x00" + code))
-	return "lint:" + hex.EncodeToString(hash[:])
+	return "lint:v2:" + hex.EncodeToString(hash[:])
 }
