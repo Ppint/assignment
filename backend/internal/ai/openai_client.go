@@ -60,6 +60,12 @@ func (c *OpenAIClient) LintCode(
 		return nil, fmt.Errorf("openai completion failed: %w", err)
 	}
 
+	if len(completion.Choices) == 0 {
+		return nil, fmt.Errorf("no choices returned from OpenAI")
+	}
+
+	message := completion.Choices[0].Message
+
 	var result model.LintResponse
 
 	if err := json.Unmarshal([]byte(message.Content), &result); err != nil {
