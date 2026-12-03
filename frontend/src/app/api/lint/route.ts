@@ -1,8 +1,10 @@
-import { env } from "@/lib/env";
+import { getServerEnv } from "@/lib/env";
 
 export async function POST(request: Request) {
+	const { BACKEND_URL } = getServerEnv();
+
 	try {
-		const response = await fetch(new URL("/api/lint", env.BACKEND_URL), {
+		const response = await fetch(new URL("/api/lint", BACKEND_URL), {
 			method: "POST",
 			headers: { "Content-Type": "application/json" },
 			body: await request.text(),
