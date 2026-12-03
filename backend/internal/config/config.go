@@ -6,18 +6,18 @@ import (
 )
 
 type Config struct {
-	OpenAIAPIKey   string
-	OpenAIModel    string
-	OpenAIBaseURL  string
-	RedisURL       string
+	OpenAIAPIKey  string
+	OpenAIModel   string
+	OpenAIBaseURL string
+	RedisURL      string
 }
 
 func LoadConfig() (*Config, error) {
 	cfg := &Config{
-		OpenAIAPIKey:   os.Getenv("OPENAI_API_KEY"),
-		OpenAIModel:    os.Getenv("OPENAI_MODEL"),
-		OpenAIBaseURL:  os.Getenv("OPENAI_BASE_URL"),
-		RedisURL:       os.Getenv("REDIS_URL"),
+		OpenAIAPIKey:  os.Getenv("OPENAI_API_KEY"),
+		OpenAIModel:   os.Getenv("OPENAI_MODEL"),
+		OpenAIBaseURL: os.Getenv("OPENAI_BASE_URL"),
+		RedisURL:      os.Getenv("REDIS_URL"),
 	}
 
 	if cfg.RedisURL == "" {

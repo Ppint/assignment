@@ -3,7 +3,7 @@ package prompt
 import "fmt"
 
 func BuildUserPrompt(language, code string) string {
-    return fmt.Sprintf(`
+	return fmt.Sprintf(`
 Review the following source code.
 
 Programming language: %s

@@ -1,11 +1,10 @@
 package handler
 
 import (
-	"net/http"
 	"github.com/gin-gonic/gin"
 	model "github.com/ppint/assignment/backend/internal/model"
 	service "github.com/ppint/assignment/backend/internal/service"
-
+	"net/http"
 )
 
 type LintHandler struct {
