@@ -16,3 +16,11 @@ tidy:
 # Remove build artifacts
 clean:
 	rm -rf bin
+
+# Test
+test:
+	go test -v ./...
+
+# Formatting
+fmt :
+	go fmt ./...
