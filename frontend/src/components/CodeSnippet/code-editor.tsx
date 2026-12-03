@@ -43,8 +43,8 @@ export function CodeEditor({
 	const highlightedIssueLines = new Set<number>();
 
 	for (const issue of issues) {
-		const startLine = issue.range.startLine;
-		const endLine = issue.range.endLine;
+		const startLine = Math.max(1, issue.range.startLine);
+		const endLine = Math.min(lines.length, issue.range.endLine);
 		for (let line = startLine; line <= endLine; line += 1) {
 			highlightedIssueLines.add(line);
 		}
