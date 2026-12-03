@@ -6,6 +6,7 @@ import (
 	"os"
 
 	"github.com/joho/godotenv"
+	_ "github.com/ppint/assignment/backend/docs"
 	"github.com/ppint/assignment/backend/internal/ai"
 	"github.com/ppint/assignment/backend/internal/cache"
 	"github.com/ppint/assignment/backend/internal/config"
@@ -14,6 +15,11 @@ import (
 	"github.com/ppint/assignment/backend/internal/service"
 )
 
+// @title Multi-language Linter API
+// @version 1.0
+// @description API for linter.
+// @BasePath /
+// @schemes http
 func main() {
 	if err := godotenv.Load(); err != nil && !errors.Is(err, os.ErrNotExist) {
 		log.Fatalf("Error loading .env file: %v", err)

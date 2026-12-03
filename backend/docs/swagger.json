@@ -1,0 +1,156 @@
+{
+    "schemes": [
+        "http"
+    ],
+    "swagger": "2.0",
+    "info": {
+        "description": "API for linter.",
+        "title": "Multi-language Linter API",
+        "contact": {},
+        "version": "1.0"
+    },
+    "basePath": "/",
+    "paths": {
+        "/api/lint": {
+            "post": {
+                "description": "Find bug and suggest improvements, fixes",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "lint"
+                ],
+                "summary": "Code Snippet Linter",
+                "parameters": [
+                    {
+                        "description": "Code to analyze",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/model.LintRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.LintResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/model.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/health": {
+            "get": {
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "health"
+                ],
+                "summary": "Check API health",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/model.HealthResponse"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "model.ErrorResponse": {
+            "type": "object",
+            "properties": {
+                "error": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.HealthResponse": {
+            "type": "object",
+            "properties": {
+                "status": {
+                    "type": "string"
+                }
+            }
+        },
+        "model.LintIssue": {
+            "type": "object",
+            "properties": {
+                "explanation": {
+                    "type": "string"
+                },
+                "fix": {
+                    "type": "string"
+                },
+                "range": {
+                    "$ref": "#/definitions/model.LintIssueRange"
+                }
+            }
+        },
+        "model.LintIssueRange": {
+            "type": "object",
+            "properties": {
+                "endLine": {
+                    "type": "integer"
+                },
+                "startLine": {
+                    "type": "integer"
+                }
+            }
+        },
+        "model.LintRequest": {
+            "type": "object",
+            "required": [
+                "code",
+                "language"
+            ],
+            "properties": {
+                "code": {
+                    "type": "string",
+                    "example": "const answer = 1;"
+                },
+                "language": {
+                    "type": "string",
+                    "enum": [
+                        "typescript",
+                        "python",
+                        "go"
+                    ],
+                    "example": "typescript"
+                }
+            }
+        },
+        "model.LintResponse": {
+            "type": "object",
+            "properties": {
+                "issues": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/model.LintIssue"
+                    }
+                }
+            }
+        }
+    }
+}

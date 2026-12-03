@@ -1,5 +1,5 @@
 
-.PHONY: run build tidy clean
+.PHONY: run build tidy clean swagger
 
 # Run development server
 run:
@@ -20,6 +20,10 @@ clean:
 # Test
 test:
 	go test -v ./...
+
+# Generate Swagger documentation
+swagger:
+	swag init --parseInternal -g main.go -d ./cmd/api,./internal/handler,./internal/model,./internal/router -o docs
 
 # Formatting
 fmt :

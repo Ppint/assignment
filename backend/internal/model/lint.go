@@ -1,8 +1,8 @@
 package model
 
 type LintRequest struct {
-	Language string `json:"language" binding:"required"`
-	Code     string `json:"code" binding:"required"`
+	Language string `json:"language" binding:"required" enums:"typescript,python,go" example:"typescript"`
+	Code     string `json:"code" binding:"required" example:"const answer = 1;"`
 }
 
 type LintIssueRange struct {
@@ -18,4 +18,12 @@ type LintIssue struct {
 
 type LintResponse struct {
 	Issues []LintIssue `json:"issues"`
+}
+
+type ErrorResponse struct {
+	Error string `json:"error"`
+}
+
+type HealthResponse struct {
+	Status string `json:"status"`
 }

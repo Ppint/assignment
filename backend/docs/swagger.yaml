@@ -1,0 +1,102 @@
+basePath: /
+definitions:
+  model.ErrorResponse:
+    properties:
+      error:
+        type: string
+    type: object
+  model.HealthResponse:
+    properties:
+      status:
+        type: string
+    type: object
+  model.LintIssue:
+    properties:
+      explanation:
+        type: string
+      fix:
+        type: string
+      range:
+        $ref: '#/definitions/model.LintIssueRange'
+    type: object
+  model.LintIssueRange:
+    properties:
+      endLine:
+        type: integer
+      startLine:
+        type: integer
+    type: object
+  model.LintRequest:
+    properties:
+      code:
+        example: const answer = 1;
+        type: string
+      language:
+        enum:
+        - typescript
+        - python
+        - go
+        example: typescript
+        type: string
+    required:
+    - code
+    - language
+    type: object
+  model.LintResponse:
+    properties:
+      issues:
+        items:
+          $ref: '#/definitions/model.LintIssue'
+        type: array
+    type: object
+info:
+  contact: {}
+  description: API for linter.
+  title: Multi-language Linter API
+  version: "1.0"
+paths:
+  /api/lint:
+    post:
+      consumes:
+      - application/json
+      description: Find bug and suggest improvements, fixes
+      parameters:
+      - description: Code to analyze
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/model.LintRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.LintResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/model.ErrorResponse'
+      summary: Code Snippet Linter
+      tags:
+      - lint
+  /health:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.HealthResponse'
+      summary: Check API health
+      tags:
+      - health
+schemes:
+- http
+swagger: "2.0"
